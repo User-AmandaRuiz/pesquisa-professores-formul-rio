@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa: Material Didático na Prática</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h1 {
+            color: #2d3748;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .question-block {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: #f7fafc;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .question-label {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .question-hint {
+            font-size: 13px;
+            color: #718096;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .checkbox-group, .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkbox-item, .radio-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-item:hover, .radio-item:hover {
+            border-color: #667eea;
+            background: #edf2f7;
+        }
+
+        .checkbox-item input[type="checkbox"],
+        .radio-item input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .checkbox-item label,
+        .radio-item label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 15px;
+            color: #2d3748;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .scale-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .scale-label {
+            font-size: 13px;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        .scale-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .scale-button {
+            width: 45px;
+            height: 45px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #718096;
+            transition: all 0.3s ease;
+        }
+
+        .scale-button:hover {
+            border-color: #667eea;
+            background: #edf2f7;
+        }
+
+        .scale-button.selected {
+            background: #667eea;
+            border-color: #667eea;
+            color: white;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background: #c6f6d5;
+            border: 2px solid #48bb78;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .success-message h2 {
+            color: #22543d;
+            margin-bottom: 10px;
+        }
+
+        .success-message p {
+            color: #276749;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .error-message {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background: #fed7d7;
+            border: 2px solid #f56565;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            color: #742a2a;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .scale-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .scale-buttons {
+                justify-content: space-between;
+            }
+
+            .scale-button {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Material Didático na Prática</h1>
+            <p class="subtitle">
+                Pesquisa rápida e anônima para entender os desafios reais dos professores ao usar material didático. 
+                Suas respostas vão ajudar muito! 🙏
+            </p>
+        </div>
+
+        <div id="successMessage" class="success-message">
+            <h2>✅ Respostas enviadas com sucesso!</h2>
+            <p>Muito obrigado pela sua participação! Suas respostas são valiosas. 💜</p>
+        </div>
+
+        <div id="errorMessage" class="error-message">
+            <h2>❌ Erro ao enviar</h2>
+            <p>Houve um problema ao enviar suas respostas. Por favor, tente novamente.</p>
+        </div>
+
+        <div id="loadingMessage" class="loading">
+            <p>⏳ Enviando suas respostas...</p>
+        </div>
+
+        <form id="teacherForm">
+            <!-- Pergunta 1 -->
+            <div class="question-block">
+                <label class="question-label">1. Em que momento o material didático mais te desafia?</label>
+                <div class="question-hint">Você pode marcar mais de uma opção</div>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="q1_escolha" name="q1[]" value="Na escolha">
+                        <label for="q1_escolha">Na escolha</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="q1_adaptacao" name="q1[]" value="Na adaptação">
+                        <label for="q1_adaptacao">Na adaptação</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="q1_suplementacao" name="q1[]" value="Na suplementação">
+                        <label for="q1_suplementacao">Na suplementação</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="q1_apresentacao" name="q1[]" value="Na apresentação para o aluno">
+                        <label for="q1_apresentacao">Na apresentação para o aluno</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="q1_uso" name="q1[]" value="No uso em aula">
+                        <label for="q1_uso">No uso em aula</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="q1_avaliacao" name="q1[]" value="Na avaliação do que funcionou">
+                        <label for="q1_avaliacao">Na avaliação do que funcionou</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pergunta 2 -->
+            <div class="question-block">
+                <label class="question-label">2. Quando você usa material didático, ele costuma ser…</label>
+                <div class="question-hint">Você pode marcar mais de uma opção</div>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="q2_espinha" name="q2[]" value="A espinha dorsal da aula">
+                        <label for="q2_espinha">A espinha dorsal da aula</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="q2_apoio" name="q2[]" value="Um apoio entre outros recursos">
+                        <label for="q2_apoio">Um apoio entre outros recursos</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="q2_preciso" name="q2[]" value="Algo que eu uso porque preciso">
+                        <label for="q2_preciso">Algo que eu uso porque preciso</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="q2_evito" name="q2[]" value="Algo que eu evito quando posso">
+                        <label for="q2_evito">Algo que eu evito quando posso</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pergunta 3 -->
+            <div class="question-block">
+                <label class="question-label">3. O que mais te incomoda ou gera insegurança ao usar material didático?</label>
+                <div class="question-hint">Compartilhe suas experiências e dificuldades</div>
+                <textarea name="q3" placeholder="Escreva aqui sua resposta..." required></textarea>
+            </div>
+
+            <!-- Pergunta 4 -->
+            <div class="question-block">
+                <label class="question-label">4. Você sente que o material didático apoia suas decisões pedagógicas?</label>
+                <div class="scale-container">
+                    <span class="scale-label">Não apoia</span>
+                    <div class="scale-buttons" id="scaleButtons">
+                        <button type="button" class="scale-button" data-value="1">1</button>
+                        <button type="button" class="scale-button" data-value="2">2</button>
+                        <button type="button" class="scale-button" data-value="3">3</button>
+                        <button type="button" class="scale-button" data-value="4">4</button>
+                        <button type="button" class="scale-button" data-value="5">5</button>
+                    </div>
+                    <span class="scale-label">Apoia totalmente</span>
+                </div>
+                <input type="hidden" name="q4" id="q4Value" required>
+            </div>
+
+            <!-- Pergunta 5 -->
+            <div class="question-block">
+                <label class="question-label">5. Com que frequência você adapta o material?</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="q5_sempre" name="q5" value="Sempre" required>
+                        <label for="q5_sempre">Sempre</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="q5_frequentemente" name="q5" value="Frequentemente">
+                        <label for="q5_frequentemente">Frequentemente</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="q5_asvezes" name="q5" value="Às vezes">
+                        <label for="q5_asvezes">Às vezes</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="q5_raramente" name="q5" value="Raramente">
+                        <label for="q5_raramente">Raramente</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="q5_nunca" name="q5" value="Nunca">
+                        <label for="q5_nunca">Nunca</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pergunta 6 -->
+            <div class="question-block">
+                <label class="question-label">6. O que você gostaria que alguém tivesse te explicado sobre material didático?</label>
+                <div class="question-hint">Compartilhe o que você aprendeu "na prática"</div>
+                <textarea name="q6" placeholder="Escreva aqui sua resposta..."></textarea>
+            </div>
+
+            <!-- Pergunta 7 -->
+            <div class="question-block">
+                <label class="question-label">7. Você atua mais em qual contexto?</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="q7_escola" name="q7" value="Escola regular" required>
+                        <label for="q7_escola">Escola regular</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="q7_curso" name="q7" value="Curso de idiomas">
+                        <label for="q7_curso">Curso de idiomas</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="q7_particular" name="q7" value="Aulas particulares">
+                        <label for="q7_particular">Aulas particulares</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="q7_universidade" name="q7" value="Universidade">
+                        <label for="q7_universidade">Universidade</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="q7_outro" name="q7" value="Outro">
+                        <label for="q7_outro">Outro</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">Enviar Respostas</button>
+        </form>
+    </div>
+
+    <script>
+        // URL do Google Apps Script
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbynJO4ByWFjK730ym5-gDlVcCv1l4DZWLyM3WFwq9NTjjgjeg4Vq13j-onSH1VFnQmIrg/exec';
+
+        // Gerenciamento da escala (pergunta 4)
+        const scaleButtons = document.querySelectorAll('.scale-button');
+        const q4Value = document.getElementById('q4Value');
+
+        scaleButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                scaleButtons.forEach(btn => btn.classList.remove('selected'));
+                this.classList.add('selected');
+                q4Value.value = this.dataset.value;
+            });
+        });
+
+        // Envio do formulário
+        document.getElementById('teacherForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Validar pergunta 4
+            if (!q4Value.value) {
+                alert('Por favor, selecione uma opção na pergunta 4 (escala de 1 a 5)');
+                return;
+            }
+
+            // Mostrar loading
+            document.getElementById('loadingMessage').style.display = 'block';
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+
+            // Coletar dados
+            const formData = new FormData(this);
+            const response = {
+                timestamp: new Date().toLocaleString('pt-BR'),
+                q1: formData.getAll('q1[]').join('; '),
+                q2: formData.getAll('q2[]').join('; '),
+                q3: formData.get('q3'),
+                q4: formData.get('q4') + '/5',
+                q5: formData.get('q5'),
+                q6: formData.get('q6') || '',
+                q7: formData.get('q7')
+            };
+
+            try {
+                // Enviar para Google Sheets
+                const result = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(response)
+                });
+
+                // Sucesso (no-cors sempre retorna opaque response)
+                document.getElementById('loadingMessage').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'block';
+                this.style.display = 'none';
+
+                // Rolar para o topo
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                // Resetar após 3 segundos
+                setTimeout(() => {
+                    window.location.reload();
+                }, 3000);
+
+            } catch (error) {
+                console.error('Erro:', error);
+                document.getElementById('loadingMessage').style.display = 'none';
+                document.getElementById('errorMessage').style.display = 'block';
+                document.getElementById('submitBtn').disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
